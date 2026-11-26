@@ -8,11 +8,14 @@ import {
 } from '@angular/core';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideStore } from '@ngxs/store';
+import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { fausseApiInterceptor } from './mock/fausse-api.interceptor';
+import { AuthState } from './store/auth.state';
 
 registerLocaleData(localeFr);
 
@@ -27,6 +30,8 @@ export const appConfig: ApplicationConfig = {
       // l'ordre compte : l'en-tête d'identité est ajouté avant que la fausse API lise la requête
       withInterceptors([authInterceptor, ...(environment.fausseApi ? [fausseApiInterceptor] : [])]),
     ),
+    // Store NGXS : l'état 'auth' est recopié dans le localStorage (survit au F5)
+    provideStore([AuthState], withNgxsStoragePlugin({ keys: ['auth'] })),
     { provide: LOCALE_ID, useValue: 'fr' },
   ]
 };

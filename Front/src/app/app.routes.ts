@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { connecteGuard, deconnecteGuard } from './guards/auth.guard';
+import { authGuard, deconnecteGuard } from './guards/auth.guard';
 
 // Lazy loading : chaque page est téléchargée seulement quand on y va (loadComponent)
 export const routes: Routes = [
@@ -18,7 +18,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./espace/espace').then((m) => m.Espace),
-    canActivate: [connecteGuard],
+    canActivate: [authGuard],
     children: [
       {
         path: 'pollutions',

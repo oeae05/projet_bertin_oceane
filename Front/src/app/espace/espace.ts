@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { Store } from '@ngxs/store';
+import { Logout } from '../store/auth.actions';
+import { AuthState } from '../store/auth.state';
 
 // Mise en page des pages réservées aux personnes connectées
 @Component({
@@ -12,10 +14,12 @@ import { AuthService } from '../services/auth.service';
 })
 export class Espace {
   private readonly router = inject(Router);
-  protected readonly auth = inject(AuthService);
+  private readonly store = inject(Store);
+
+  protected readonly username = this.store.selectSignal(AuthState.username);
 
   async deconnecter(): Promise<void> {
-    this.auth.deconnecter();
+    this.store.dispatch(new Logout());
     await this.router.navigateByUrl('/connexion');
   }
 }

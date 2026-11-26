@@ -1,10 +1,11 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { Store } from '@ngxs/store';
+import { AuthState } from '../store/auth.state';
 
 // Pages réservées aux personnes connectées : sinon, retour à la connexion
-export const connecteGuard: CanActivateFn = () => {
-  if (inject(AuthService).connecte()) {
+export const authGuard: CanActivateFn = () => {
+  if (inject(Store).selectSnapshot(AuthState.isAuthenticated)) {
     return true;
   }
   return inject(Router).parseUrl('/connexion');
@@ -12,7 +13,7 @@ export const connecteGuard: CanActivateFn = () => {
 
 // Connexion / inscription inutiles une fois connecté : on va à la liste
 export const deconnecteGuard: CanActivateFn = () => {
-  if (!inject(AuthService).connecte()) {
+  if (!inject(Store).selectSnapshot(AuthState.isAuthenticated)) {
     return true;
   }
   return inject(Router).parseUrl('/pollutions');
