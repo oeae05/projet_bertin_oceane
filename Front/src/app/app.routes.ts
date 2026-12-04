@@ -46,6 +46,11 @@ export const routes: Routes = [
         title: 'Modifier une pollution',
       },
       {
+        path: 'favoris',
+        loadComponent: () => import('./favoris/favoris').then((m) => m.Favoris),
+        title: 'Mes favoris',
+      },
+      {
         path: 'utilisateurs',
         loadComponent: () =>
           import('./utilisateur-liste/utilisateur-liste').then((m) => m.UtilisateurListe),

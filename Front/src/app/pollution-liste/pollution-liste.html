@@ -70,6 +70,7 @@
               {{ p.auteur === login() ? 'Déclarée par toi' : 'Déclarée par ' + p.auteur }}
             </span>
           </a>
+          <app-bouton-favori class="favori-carte" [pollution]="p" />
           @if (p.auteur === login()) {
             <button
               type="button"

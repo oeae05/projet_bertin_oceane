@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
+import { BoutonFavori } from '../champs/bouton-favori';
 import { Declaration } from '../models/pollution';
 import { PollutionRecap } from '../pollution-recap/pollution-recap';
 import { AuthService } from '../services/auth.service';
@@ -10,7 +11,7 @@ import { PollutionService } from '../services/pollution.service';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-pollution-detail',
-  imports: [PollutionRecap, RouterLink],
+  imports: [PollutionRecap, RouterLink, BoutonFavori],
   templateUrl: './pollution-detail.html',
   styleUrl: './pollution-detail.css',
 })
