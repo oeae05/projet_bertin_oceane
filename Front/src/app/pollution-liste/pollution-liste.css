@@ -133,7 +133,7 @@ li:focus-within {
   align-items: flex-start;
   gap: 6px;
   width: 100%;
-  padding: 16px 44px 16px 16px;
+  padding: 16px 76px 16px 16px;
   border: none;
   background: none;
   font: inherit;
@@ -167,10 +167,16 @@ li.mienne .badge {
   overflow-wrap: anywhere;
 }
 
+.favori-carte {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
 .supprimer {
   position: absolute;
   top: 10px;
-  right: 10px;
+  right: 44px;
   width: 28px;
   height: 28px;
   border: none;

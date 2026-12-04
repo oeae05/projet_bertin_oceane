@@ -8,11 +8,14 @@ import {
 } from '@angular/core';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideStore } from '@ngxs/store';
+import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { fausseApiInterceptor } from './mock/fausse-api.interceptor';
+import { FavorisState } from './store/favorites.state';
 
 registerLocaleData(localeFr);
 
@@ -28,5 +31,7 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([authInterceptor, ...(environment.fausseApi ? [fausseApiInterceptor] : [])]),
     ),
     { provide: LOCALE_ID, useValue: 'fr' },
-  ]
+    // Store NGXS + persistance automatique des favoris dans le localStorage (restaurés au F5)
+    provideStore([FavorisState], withNgxsStoragePlugin({ keys: ['favorites'] })),
+  ],
 };

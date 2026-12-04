@@ -1,0 +1,28 @@
+<section>
+  <div class="titre-ligne">
+    <h1>
+      Mes favoris
+      <span class="compteur">{{ favoris().length }}</span>
+    </h1>
+    @if (favoris().length) {
+      <button type="button" class="bouton danger" (click)="vider()">Vider tous mes favoris</button>
+    }
+  </div>
+
+  @if (favoris().length) {
+    <ul>
+      @for (p of favoris(); track p.id) {
+        <li>
+          <a class="ouvrir" [routerLink]="['/pollutions', p.id]">
+            <span class="badge">{{ p.type }}</span>
+            <span class="titre">{{ p.titre }}</span>
+            <span class="meta">{{ p.dateObservation | date: 'mediumDate' }} · {{ p.lieu }}</span>
+          </a>
+          <app-bouton-favori [pollution]="p" />
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="vide">Aucun favori enregistré.</p>
+  }
+</section>

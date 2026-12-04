@@ -10,6 +10,12 @@
       >Pollutions</a
     >
     <a routerLink="/pollutions/nouvelle" routerLinkActive="actif">Déclarer</a>
+    <a routerLink="/favoris" routerLinkActive="actif" class="lien-favoris">
+      Favoris
+      @if (nombreFavoris()) {
+        <span class="badge-favoris">{{ nombreFavoris() }}</span>
+      }
+    </a>
     <a routerLink="/utilisateurs" routerLinkActive="actif">Utilisateurs</a>
     <button type="button" (click)="deconnecter()">Se déconnecter</button>
   </nav>
