@@ -4,6 +4,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize, map } from 'rxjs';
+import { BoutonFavori } from '../champs/bouton-favori';
 import { Declaration, ETypePollution } from '../models/pollution';
 import { AuthService } from '../services/auth.service';
 import { PollutionService } from '../services/pollution.service';
@@ -15,7 +16,7 @@ const normaliser = (texte: string) =>
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-pollution-liste',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink],
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, BoutonFavori],
   templateUrl: './pollution-liste.html',
   styleUrl: './pollution-liste.css',
 })

@@ -38,6 +38,26 @@ nav a.actif {
   color: var(--orange);
 }
 
+.lien-favoris {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-favoris {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 nav button {
   padding: 8px 18px;
   border: 2px solid var(--orange);

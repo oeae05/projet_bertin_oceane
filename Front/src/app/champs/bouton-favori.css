@@ -1,0 +1,19 @@
+.favori {
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  color: var(--peche);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s, color 0.2s;
+}
+
+.favori:hover {
+  transform: scale(1.15);
+  color: var(--orange);
+}
+
+.favori.actif {
+  color: var(--orange);
+}

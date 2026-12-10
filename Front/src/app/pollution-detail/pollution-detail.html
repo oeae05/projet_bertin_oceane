@@ -10,6 +10,7 @@
 } @else if (pollution(); as p) {
   <app-pollution-recap [pollution]="p" [message]="message()">
     <a class="bouton secondaire" routerLink="/pollutions">← Retour à la liste</a>
+    <app-bouton-favori [pollution]="p" />
     @if (estAuteur()) {
       <a class="bouton" [routerLink]="['/pollutions', p.id, 'modifier']">Modifier</a>
       <button type="button" class="bouton danger" [disabled]="suppression()" (click)="supprimer()">

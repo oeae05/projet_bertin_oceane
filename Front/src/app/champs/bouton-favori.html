@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="favori"
+  [class.actif]="estFavori()"
+  [attr.aria-pressed]="estFavori()"
+  [attr.aria-label]="estFavori() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+  [title]="estFavori() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+  (click)="basculer($event)"
+>
+  {{ estFavori() ? '★' : '☆' }}
+</button>
